@@ -1,0 +1,11 @@
+{
+    "name": "设备信息",
+    "author": "内置",
+    "scope": "通用",
+    "description": "一个脚本型演示模块，演示了输出信息、读取设备属性、文件读写及调用模块内资源等常用写法。",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": true,
+    "needsShizuku": true,
+    "canDelete": false
+}

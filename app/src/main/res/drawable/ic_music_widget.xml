@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- 音乐音符 - 下移+放大版本 -->
+    <!-- 音符杆 + 连接梁（整体下移，杆从 y=5 到 y=18） -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8,18 L8,6 L19,4 L19,16"/>
+    <!-- 左音符椭圆头（放大：A3.5,2.5，居中 y=19.5） -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M8,22 A3.5,2.5 0,1,1 8,17 A3.5,2.5 0,1,1 8,22 Z"/>
+    <!-- 右音符椭圆头（放大：A3.5,2.5，居中 y=17.5） -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M19,20 A3.5,2.5 0,1,1 19,15 A3.5,2.5 0,1,1 19,20 Z"/>
+</vector>

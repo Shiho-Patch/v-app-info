@@ -1,0 +1,11 @@
+{
+    "name": "工程菜单",
+    "author": "内置",
+    "scope": "VIVO",
+    "description": "打开工程菜单",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

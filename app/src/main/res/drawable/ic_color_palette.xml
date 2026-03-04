@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- 调色板图标 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,21 Q5,21 3,15 Q1,9 6,5 Q9,2 13,3 Q17,4 18,8 Q19,11 17,13 Q15,15 16,17 Q17.5,20 21,18 Q22,22 18,22 Q15,22 12,21 Z"/>
+    <!-- 颜色圆点 -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M8,9.5 A1.5,1.5 0,1,1 8,6.5 A1.5,1.5 0,1,1 8,9.5 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,7.5 A1.5,1.5 0,1,1 12,4.5 A1.5,1.5 0,1,1 12,7.5 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M6,14 A1.5,1.5 0,1,1 6,11 A1.5,1.5 0,1,1 6,14 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M9,17 A1.5,1.5 0,1,1 9,14 A1.5,1.5 0,1,1 9,17 Z"/>
+</vector>

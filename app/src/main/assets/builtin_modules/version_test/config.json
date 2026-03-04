@@ -1,0 +1,11 @@
+{
+    "name": "版本测试",
+    "author": "内置",
+    "scope": "VIVO",
+    "description": "打开版本测试页面",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

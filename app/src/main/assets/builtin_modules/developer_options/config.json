@@ -1,0 +1,11 @@
+{
+    "name": "开发者选项",
+    "author": "内置",
+    "scope": "通用",
+    "description": "打开系统开发者选项",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

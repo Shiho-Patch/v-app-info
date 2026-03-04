@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- 音频均衡器：竖向条形图 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M4,18 L4,12"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M8,18 L8,7"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M12,18 L12,10"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M16,18 L16,5"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M20,18 L20,9"/>
+    <!-- 均衡控制节点 -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M4,12 A1.5,1.5 0,1,1 4,9 A1.5,1.5 0,1,1 4,12 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M8,7 A1.5,1.5 0,1,1 8,4 A1.5,1.5 0,1,1 8,7 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,10 A1.5,1.5 0,1,1 12,7 A1.5,1.5 0,1,1 12,10 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M16,5 A1.5,1.5 0,1,1 16,2 A1.5,1.5 0,1,1 16,5 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M20,9 A1.5,1.5 0,1,1 20,6 A1.5,1.5 0,1,1 20,9 Z"/>
+</vector>

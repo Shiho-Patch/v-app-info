@@ -1,0 +1,11 @@
+{
+    "name": "SN参数",
+    "author": "内置",
+    "scope": "VIVO",
+    "description": "打开详细设备信息(SN参数)",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

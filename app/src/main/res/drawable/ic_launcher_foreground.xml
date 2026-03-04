@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!--
+        图标构成：
+        1. 左侧：带两个圆形眼睛的水滴形状（白色实心）
+        2. 右侧：向右的 ">" 箭头（白色）
+        整体居中，参考图片中内容约占图标面积的55%
+    -->
+
+    <!-- 水滴形状主体（白色）
+         水滴：底部为圆形，顶部收拢为尖顶
+         中心参考坐标 (42, 56)，宽约28，高约34
+    -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M42,34
+            C42,34 27,50 27,60
+            C27,67 33.7,74 42,74
+            C50.3,74 57,67 57,60
+            C57,50 42,34 42,34
+            Z"/>
+
+    <!-- 左眼（深蓝色圆点，与背景同色）-->
+    <path
+        android:fillColor="#1F6B9A"
+        android:pathData="M37.5,60 m-3.5,0 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0"/>
+
+    <!-- 右眼（深蓝色圆点，与背景同色）-->
+    <path
+        android:fillColor="#1F6B9A"
+        android:pathData="M46.5,60 m-3.5,0 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0"/>
+
+    <!-- 向右的 ">" 箭头（白色，粗圆角折线）
+         位置：右侧，水平居中于 x=70 区域
+         大小和粗细参考图片，线宽约5dp
+    -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M63,43
+            L73,54
+            L63,65
+            L67.5,65
+            L79,54
+            L67.5,43
+            Z"/>
+
+</vector>

@@ -1,0 +1,11 @@
+{
+    "name": "5G开关选项",
+    "author": "内置",
+    "scope": "通用",
+    "description": "打开5G开关选项",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

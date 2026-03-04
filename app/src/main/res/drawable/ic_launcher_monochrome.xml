@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 单色版本：水滴形状 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M42,26
+            C42,26 27,44 27,55
+            C27,63.8 33.7,71 42,71
+            C50.3,71 57,63.8 57,55
+            C57,44 42,26 42,26
+            Z"/>
+
+    <!-- 单色版本：向右箭头 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M63,46
+            L73,57
+            L63,68
+            L67.5,68
+            L79,57
+            L67.5,46
+            Z"/>
+
+</vector>

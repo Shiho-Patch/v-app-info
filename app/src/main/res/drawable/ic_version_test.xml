@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- 版本测试：试管图标（居中版，主体 x=7~17） -->
+    <!-- 试管轮廓（居中于 x=12） -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7,3 L7,14 Q7,20 12,20 Q17,20 17,14 L17,3"/>
+    <!-- 顶部横盖 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M5,3 L19,3"/>
+    <!-- 液体线 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M7,15 L17,15"/>
+    <!-- 气泡 -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M10,18.5 A1,1 0,1,1 10,16.5 A1,1 0,1,1 10,18.5 Z"/>
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M14,17.5 A0.7,0.7 0,1,1 14,16.1 A0.7,0.7 0,1,1 14,17.5 Z"/>
+</vector>

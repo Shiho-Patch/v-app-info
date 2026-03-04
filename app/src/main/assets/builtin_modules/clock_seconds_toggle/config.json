@@ -1,0 +1,11 @@
+{
+    "name": "时钟显秒",
+    "author": "内置",
+    "scope": "通用",
+    "description": "一个开关型演示模块，启用后，状态栏时间将精确到秒，部分定制系统可能无效。",
+    "version": "1.0.0",
+    "moduleType": "toggle",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": false
+}

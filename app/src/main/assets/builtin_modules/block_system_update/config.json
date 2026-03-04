@@ -1,0 +1,11 @@
+{
+    "name": "阻止系统包下载",
+    "author": "内置",
+    "scope": "XIAOMI",
+    "description": "通过创建同名属性文件阻止系统下载更新包",
+    "version": "1.0.0",
+    "moduleType": "toggle",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- 亮度/月亮图标 -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,3 A9,9 0,0,0 12,21 Q6,21 6,12 Q6,3 12,3 Z"/>
+    <!-- 月亮外轮廓 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M12,3 A9,9 0,0,0 12,21 Q6,21 6,12 Q6,3 12,3 Z"/>
+</vector>

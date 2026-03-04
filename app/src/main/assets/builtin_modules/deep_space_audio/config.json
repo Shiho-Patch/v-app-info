@@ -1,0 +1,11 @@
+{
+    "name": "深空音效",
+    "author": "内置",
+    "scope": "VIVO",
+    "description": "打开vivo系统深空音效设置页面",
+    "version": "1.0.0",
+    "moduleType": "shell",
+    "needsNewUI": false,
+    "needsShizuku": true,
+    "canDelete": true
+}
