@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
     app:cardCornerRadius="20dp"
-    app:cardElevation="4dp"
-    app:strokeColor="@android:color/transparent"
-    app:cardBackgroundColor="?colorSurface"
-    android:layout_marginBottom="14dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
     android:clickable="true"
     android:focusable="true"
     app:rippleColor="?colorRipple">
@@ -16,157 +16,165 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="14dp">
 
+        <!-- ───── 分割线上方 ───── -->
+
+        <!-- 顶部行：图标 + 应用名/UID + 双开图标按钮 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-            <!-- 应用信息部分 -->
+            <ImageView
+                android:id="@+id/iv_icon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="centerCrop"
+                android:background="@drawable/bg_icon_round"
+                android:clipToOutline="true" />
+
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="8dp">
 
-                <ImageView
-                    android:id="@+id/iv_icon"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:src="@mipmap/ic_launcher"
-                    android:scaleType="centerCrop"
-                    android:background="@drawable/bg_icon_round"
-                    android:clipToOutline="true" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_app_name"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="8dp">
+                    android:text="App名称"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
 
-                    <TextView
-                        android:id="@+id/tv_app_name"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="App名称"
-                        android:textSize="17sp"
-                        android:textStyle="bold"
-                        android:textColor="?colorOnSurface"
-                        android:ellipsize="end"
-                        android:singleLine="true"
-                        android:maxLines="1" />
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_uid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="UID: 未知"
+                    android:textAppearance="?attr/textAppearanceLabelSmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
 
-                    <TextView
-                        android:id="@+id/tv_pkg"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="包名"
-                        android:textSize="14sp"
-                        android:textColor="?colorOnSurfaceVariant"
-                        android:layout_marginTop="2dp"
-                        android:ellipsize="end"
-                        android:singleLine="true" />
-
-                    <TextView
-                        android:id="@+id/tv_version"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="版本"
-                        android:textSize="14sp"
-                        android:textColor="?colorOnSurfaceVariant"
-                        android:layout_marginTop="2dp"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                        
-                    <TextView
-                        android:id="@+id/tv_sdk"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SDK信息"
-                        android:textSize="14sp"
-                        android:textColor="?colorOnSurfaceVariant"
-                        android:layout_marginTop="2dp"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                        
-                    <TextView
-                        android:id="@+id/tv_uid"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="UID: 未知"
-                        android:textSize="14sp"
-                        android:textColor="?colorOnSurfaceVariant"
-                        android:layout_marginTop="2dp"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-
-                </LinearLayout>
             </LinearLayout>
-            
-            <!-- 操作按钮部分 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="end"
-                android:layout_marginTop="12dp">
-                
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_clone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="双开"
-                    android:textSize="13sp"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_marginEnd="8dp"
-                    android:visibility="gone"
-                    android:minWidth="80dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    app:cornerRadius="20dp" />
-                
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_network"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="联网"
-                    android:textSize="13sp"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_marginEnd="8dp"
-                    android:minWidth="80dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    app:cornerRadius="20dp"
-                    app:icon="@android:drawable/ic_menu_mylocation"
-                    app:iconSize="16dp"
-                    app:iconGravity="textStart" />
-                    
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_toggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="启用"
-                    android:textSize="13sp"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:minWidth="80dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    app:cornerRadius="20dp" />
-            </LinearLayout>
+
+            <!-- 双开图标按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_clone"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="双开"
+                android:visibility="gone"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/ic_clone_user"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="20dp"
+                app:cornerRadius="20dp" />
 
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_status"
-            android:layout_width="wrap_content"
+        <!-- 分隔线 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.7dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/colorOutlineVariant"
+            android:alpha="0.5" />
+
+        <!-- ───── 分割线下方 ───── -->
+
+        <!-- 底部行：版本 Chip 靠左 + 联网/冻结按钮 靠右 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="14sp"
-            android:textColor="?colorError"
-            android:visibility="gone" />
+            android:layout_marginTop="8dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_version_max_width"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.4" />
+
+            <!-- 版本 Chip -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="版本"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:background="@drawable/bg_chip_primary"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/guideline_version_max_width"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- 联网按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_network"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="联网"
+                android:textSize="12sp"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_marginEnd="8dp"
+                android:minWidth="64dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:icon="@android:drawable/ic_menu_mylocation"
+                app:iconSize="16dp"
+                app:iconGravity="textStart"
+                app:cornerRadius="20dp"
+                app:layout_constraintEnd_toStartOf="@+id/btn_toggle"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- 冻结/启用按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="启用"
+                android:textSize="12sp"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:minWidth="64dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:cornerRadius="20dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 以下 View 保留 ID，不展示，向后兼容 Adapter -->
+        <TextView android:id="@+id/tv_pkg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <TextView android:id="@+id/tv_sdk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <TextView android:id="@+id/tv_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="?colorError" android:visibility="gone" />
 
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView> 
+
+</com.google.android.material.card.MaterialCardView>
