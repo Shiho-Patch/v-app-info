@@ -1,6 +1,7 @@
 package dev.xw.androidtoolkit;
 
 import android.graphics.Color;
+import com.google.android.material.color.MaterialColors;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -51,11 +52,11 @@ public class ShizukuExecutorFragment extends Fragment {
     private TextView tvExecutionTime;
     private ScrollView scrollView;
     private ExecutorService executorService;
-    
+
     // 快捷指令相关（保留RecyclerView用于后续可能的功能扩展）
     private RecyclerView rvQuickCommands;
     private QuickCommandAdapter quickCommandAdapter;
-    
+
     // 用于执行Shell命令的进程
     private ShizukuRemoteProcess shellProcess;
     // 用于读取输出的线程
@@ -64,31 +65,32 @@ public class ShizukuExecutorFragment extends Fragment {
     private Thread commandThread;
     // 用于标记是否中断输出读取
     private boolean shouldStopReading = false;
-    
+
     // Shell提示符相关
     private String deviceModel = "";
     private String shellPrompt = "";
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_shizuku_executor, container, false);
-        
+
         // 应用统一的WindowInsets处理，使用自定义配置（因为此Fragment有特殊的布局结构）
         WindowInsetsUtils.applyWindowInsets(
-            view, 
-            R.id.app_bar_layout, // AppBarLayout在此Fragment中也存在
-            R.id.scroll_view,    // 这个Fragment的ScrollView id不同
-            "ShizukuExecutorFragment",
-            WindowInsetsUtils.StandardInsetConfig.create()
-                .setBottomExtraPaddingDp(16) // 减少底部边距，因为已经在卡片内
+                view,
+                R.id.app_bar_layout, // AppBarLayout在此Fragment中也存在
+                R.id.scroll_view, // 这个Fragment的ScrollView id不同
+                "ShizukuExecutorFragment",
+                WindowInsetsUtils.StandardInsetConfig.create()
+                        .setBottomExtraPaddingDp(16) // 减少底部边距，因为已经在卡片内
         );
-        
+
         // 隐藏底部导航栏
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).hideBottomNavigation();
         }
-        
+
         // 初始化视图
         initViews(view);
         // 初始化事件监听
@@ -97,10 +99,10 @@ public class ShizukuExecutorFragment extends Fragment {
         initQuickCommands();
         // 初始化线程池
         executorService = Executors.newCachedThreadPool();
-        
+
         // 设置Fragment结果监听器
         setupFragmentResultListener();
-        
+
         return view;
     }
 
@@ -114,7 +116,7 @@ public class ShizukuExecutorFragment extends Fragment {
             }
             Navigation.findNavController(v).navigateUp();
         });
-        
+
         // 初始化输入和输出控件
         etCommand = view.findViewById(R.id.et_command);
         btnExecute = view.findViewById(R.id.btn_execute);
@@ -123,21 +125,21 @@ public class ShizukuExecutorFragment extends Fragment {
         tvExitCode = view.findViewById(R.id.tv_exit_code);
         tvExecutionTime = view.findViewById(R.id.tv_execution_time);
         scrollView = view.findViewById(R.id.scroll_view);
-        
+
         // 初始化快捷指令控件（已隐藏）
         rvQuickCommands = view.findViewById(R.id.rv_quick_commands);
-        
+
         // 设置默认命令示例
         etCommand.setText("ls");
         etCommand.setHint("输入shell命令，例如: ls");
-        
+
         // 初始化shell提示符
         initShellPrompt();
     }
 
     private void initEventListeners() {
         btnExecute.setOnClickListener(v -> executeCommand());
-        
+
         // 监听输入框回车键
         etCommand.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
@@ -154,10 +156,10 @@ public class ShizukuExecutorFragment extends Fragment {
             showToast("请输入命令");
             return;
         }
-        
+
         executeShellCommand(command);
     }
-    
+
     /**
      * 直接执行指定的shell命令
      */
@@ -177,21 +179,19 @@ public class ShizukuExecutorFragment extends Fragment {
 
         // 显示shell提示符（不显示具体命令）
         displayPromptOnly();
-        
+
         // 在执行结果输出前添加一个换行
         appendOutputKeepPrompt("\n");
-        
+
         // 重置状态显示
         tvExitCode.setText("--");
         tvExecutionTime.setText("--");
         // 禁用执行按钮，显示执行中状态
         btnExecute.setEnabled(false);
-        
 
-        
         // 记录开始时间
         long startTime = System.currentTimeMillis();
-        
+
         // 重置中断标志
         shouldStopReading = false;
 
@@ -212,11 +212,12 @@ public class ShizukuExecutorFragment extends Fragment {
                     }
                     return;
                 }
-                
+
                 // 启动标准输出读取线程
                 stdoutThread = new Thread(() -> {
                     try {
-                        BufferedReader reader = new BufferedReader(new InputStreamReader(shellProcess.getInputStream()));
+                        BufferedReader reader = new BufferedReader(
+                                new InputStreamReader(shellProcess.getInputStream()));
                         String line;
                         while ((line = reader.readLine()) != null) {
                             // 如果输出过多或者用户退出了执行，则停止读取
@@ -236,11 +237,12 @@ public class ShizukuExecutorFragment extends Fragment {
                     }
                 });
                 stdoutThread.start();
-                
+
                 // 启动错误输出读取线程
                 stderrThread = new Thread(() -> {
                     try {
-                        BufferedReader reader = new BufferedReader(new InputStreamReader(shellProcess.getErrorStream()));
+                        BufferedReader reader = new BufferedReader(
+                                new InputStreamReader(shellProcess.getErrorStream()));
                         String line;
                         while ((line = reader.readLine()) != null) {
                             // 如果输出过多或者用户退出了执行，则停止读取
@@ -250,9 +252,12 @@ public class ShizukuExecutorFragment extends Fragment {
                             String finalLine = line;
                             if (getActivity() != null) {
                                 getActivity().runOnUiThread(() -> {
-                                    // 使用红色显示错误输出
+                                    // 使用主题 error 颜色显示错误输出
                                     SpannableString ss = new SpannableString(finalLine + "\n");
-                                    ss.setSpan(new ForegroundColorSpan(Color.RED), 0, ss.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                                    ss.setSpan(
+                                            new ForegroundColorSpan(
+                                                    getThemeColor(com.google.android.material.R.attr.colorError)),
+                                            0, ss.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                                     tvOutput.append(ss);
                                     scrollToBottom();
                                 });
@@ -264,68 +269,72 @@ public class ShizukuExecutorFragment extends Fragment {
                     }
                 });
                 stderrThread.start();
-                
+
                 // 写入命令到Shell进程
                 ShizukuShellUtils.writeCommand(shellProcess, command);
                 ShizukuShellUtils.closeShellProcess(shellProcess);
-                
+
                 // 等待命令执行完成
                 int exitCode = shellProcess.waitFor();
-                
+
                 // 计算执行时间
                 long executionTime = System.currentTimeMillis() - startTime;
-                
+
                 // 在主线程更新UI
                 if (getActivity() != null) {
                     getActivity().runOnUiThread(() -> {
                         // 显示执行结果和时间
-                        String statusText = String.format(Locale.getDefault(), "返回值：%d\n执行用时：%.2f秒", 
+                        String statusText = String.format(Locale.getDefault(), "返回值：%d\n执行用时：%.2f秒",
                                 exitCode, executionTime / 1000f);
-                        
+
                         // 更新旧的状态文本（保持兼容）
                         tvStatus.setText(statusText);
-                        
+
                         // 更新新的UI组件
                         tvExitCode.setText(String.valueOf(exitCode));
                         tvExecutionTime.setText(String.format(Locale.getDefault(), "%.2f秒", executionTime / 1000f));
-                        
-                        // 根据退出码设置颜色
-                        int textColor = exitCode == 0 ? 
-                                getResources().getColor(android.R.color.holo_green_dark) : 
-                                getResources().getColor(android.R.color.holo_red_dark);
+
+                        // 根据退出码设置主题颜色：成功用 colorPrimary，失败用 colorError
+                        int textColor = exitCode == 0 ? getThemeColor(com.google.android.material.R.attr.colorPrimary)
+                                : getThemeColor(com.google.android.material.R.attr.colorError);
                         tvExitCode.setTextColor(textColor);
-                        
+
                         // 添加新的shell提示符，表示可以继续输入命令
                         SpannableStringBuilder newPromptBuilder = new SpannableStringBuilder();
                         newPromptBuilder.append("\n");
-                        
+
                         String newPromptText = shellPrompt;
                         SpannableString newPromptSpan = new SpannableString(newPromptText);
-                        // 设置提示符颜色 - 蓝色
-                        newPromptSpan.setSpan(new ForegroundColorSpan(0xFF2196F3), 0, newPromptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                        // 设置提示符颜色 - 使用主题 colorPrimary
+                        newPromptSpan.setSpan(
+                                new ForegroundColorSpan(getThemeColor(com.google.android.material.R.attr.colorPrimary)),
+                                0, newPromptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                         // 设置粗体
-                        newPromptSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, newPromptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                        newPromptSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, newPromptText.length(),
+                                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                         newPromptBuilder.append(newPromptSpan);
-                        
+
                         tvOutput.append(newPromptBuilder);
                         scrollToBottom();
-                        
+
                         // 恢复按钮状态
                         btnExecute.setEnabled(true);
                     });
                 }
-                
+
                 // 等待输出读取线程结束
                 try {
-                    if (stdoutThread != null) stdoutThread.join(500);
-                    if (stderrThread != null) stderrThread.join(500);
+                    if (stdoutThread != null)
+                        stdoutThread.join(500);
+                    if (stderrThread != null)
+                        stderrThread.join(500);
                 } catch (InterruptedException e) {
                     // 忽略中断异常
                 }
-                
+
                 // 销毁进程
                 ShizukuShellUtils.destroyProcess(shellProcess);
-                
+
             } catch (Exception e) {
                 if (getActivity() != null) {
                     getActivity().runOnUiThread(() -> {
@@ -333,10 +342,10 @@ public class ShizukuExecutorFragment extends Fragment {
                         tvStatus.setText("执行异常");
                         tvExitCode.setText("--");
                         tvExecutionTime.setText("--");
-                        
+
                         // 显示错误信息
                         appendOutputKeepPrompt("执行异常: " + e.getMessage() + "\n\n");
-                        
+
                         // 恢复按钮状态
                         btnExecute.setEnabled(true);
                     });
@@ -360,7 +369,7 @@ public class ShizukuExecutorFragment extends Fragment {
             Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
         }
     }
-    
+
     /**
      * 初始化shell提示符
      */
@@ -370,81 +379,91 @@ public class ShizukuExecutorFragment extends Fragment {
         if (deviceModel == null || deviceModel.isEmpty()) {
             deviceModel = "Android";
         }
-        
-        // 构建shell提示符 ShizukuShell@设备型号 | # 
+
+        // 构建shell提示符 ShizukuShell@设备型号 | #
         shellPrompt = "ShizukuShell@" + deviceModel + " | # ";
-        
+
         // 设置初始输出显示
         setInitialOutput();
     }
-    
+
     /**
      * 设置初始输出显示
      */
     private void setInitialOutput() {
         SpannableStringBuilder builder = new SpannableStringBuilder();
-        
+
         // 添加欢迎信息
         String welcomeText = "欢迎使用 Shizuku Shell 执行器\n";
         builder.append(welcomeText);
-        
+
         // 添加shell提示符
         String promptText = shellPrompt;
         SpannableString promptSpan = new SpannableString(promptText);
-        // 设置提示符颜色 - 蓝色
-        promptSpan.setSpan(new ForegroundColorSpan(0xFF2196F3), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // 设置提示符颜色 - 使用主题 colorPrimary
+        promptSpan.setSpan(new ForegroundColorSpan(getThemeColor(com.google.android.material.R.attr.colorPrimary)), 0,
+                promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         // 设置粗体
         promptSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         builder.append(promptSpan);
-        
+
         // 添加等待输入提示
         builder.append("等待输入命令...\n\n");
-        
+
         tvOutput.setText(builder);
     }
-    
+
     /**
      * 格式化并显示命令提示符和命令
      */
     private void displayCommandWithPrompt(String command) {
         SpannableStringBuilder builder = new SpannableStringBuilder();
-        
+
         // 添加提示符
         String promptText = shellPrompt;
         SpannableString promptSpan = new SpannableString(promptText);
-        // 设置提示符颜色 - 蓝色
-        promptSpan.setSpan(new ForegroundColorSpan(0xFF2196F3), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // 设置提示符颜色 - 使用主题 colorPrimary
+        promptSpan.setSpan(new ForegroundColorSpan(getThemeColor(com.google.android.material.R.attr.colorPrimary)), 0,
+                promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         // 设置粗体
         promptSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         builder.append(promptSpan);
-        
-        // 添加命令 - 白色/默认颜色
+
+        // 添加命令 - 默认文字颜色
         SpannableString commandSpan = new SpannableString(command + "\n");
         builder.append(commandSpan);
-        
+
         tvOutput.setText(builder);
         scrollToBottom();
     }
-    
+
     /**
      * 只显示shell提示符，不显示命令
      */
     private void displayPromptOnly() {
         SpannableStringBuilder builder = new SpannableStringBuilder();
-        
+
         // 添加提示符
         String promptText = shellPrompt;
         SpannableString promptSpan = new SpannableString(promptText);
-        // 设置提示符颜色 - 蓝色
-        promptSpan.setSpan(new ForegroundColorSpan(0xFF2196F3), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // 设置提示符颜色 - 使用主题 colorPrimary
+        promptSpan.setSpan(new ForegroundColorSpan(getThemeColor(com.google.android.material.R.attr.colorPrimary)), 0,
+                promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         // 设置粗体
         promptSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, promptText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         builder.append(promptSpan);
-        
+
         tvOutput.setText(builder);
         scrollToBottom();
     }
-    
+
+    /**
+     * 从当前主题获取颜色属性值
+     */
+    private int getThemeColor(int attrId) {
+        return MaterialColors.getColor(requireContext(), attrId, Color.TRANSPARENT);
+    }
+
     /**
      * 追加输出内容（保持原有的提示符和命令显示）
      */
@@ -473,16 +492,16 @@ public class ShizukuExecutorFragment extends Fragment {
      * 设置Fragment结果监听器
      */
     private void setupFragmentResultListener() {
-        getParentFragmentManager().setFragmentResultListener("quick_command_result", this, 
-            (requestKey, result) -> {
-                String command = result.getString("command");
-                if (command != null) {
-                    // 直接执行命令，不在输入框中显示
-                    executeShellCommand(command);
-                }
-            });
+        getParentFragmentManager().setFragmentResultListener("quick_command_result", this,
+                (requestKey, result) -> {
+                    String command = result.getString("command");
+                    if (command != null) {
+                        // 直接执行命令，不在输入框中显示
+                        executeShellCommand(command);
+                    }
+                });
     }
-    
+
     /**
      * 显示快捷指令选择弹窗
      */
@@ -501,20 +520,23 @@ public class ShizukuExecutorFragment extends Fragment {
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).showBottomNavigation();
         }
-        
+
         // 标记停止读取输出
         shouldStopReading = true;
-        
+
         // 关闭Shell进程
         if (shellProcess != null) {
             // 使用Handler延迟执行，确保有足够时间清理资源
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 try {
                     // 中断所有线程
-                    if (commandThread != null) commandThread.interrupt();
-                    if (stdoutThread != null) stdoutThread.interrupt();
-                    if (stderrThread != null) stderrThread.interrupt();
-                    
+                    if (commandThread != null)
+                        commandThread.interrupt();
+                    if (stdoutThread != null)
+                        stdoutThread.interrupt();
+                    if (stderrThread != null)
+                        stderrThread.interrupt();
+
                     // 销毁进程
                     ShizukuShellUtils.destroyProcess(shellProcess);
                 } catch (Exception e) {
@@ -522,10 +544,10 @@ public class ShizukuExecutorFragment extends Fragment {
                 }
             }, 500);
         }
-        
+
         // 关闭线程池
         if (executorService != null) {
             executorService.shutdown();
         }
     }
-} 
+}

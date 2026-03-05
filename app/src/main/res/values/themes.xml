@@ -66,7 +66,7 @@
     <style name="Theme.Androidtoolkit.FullScreenDialog" parent="Theme.Androidtoolkit">
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowFullscreen">false</item>
-        <item name="android:windowBackground">@color/md_theme_light_background</item>
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>

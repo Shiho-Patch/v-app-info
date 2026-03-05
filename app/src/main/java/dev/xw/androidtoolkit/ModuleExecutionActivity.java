@@ -1,6 +1,7 @@
 package dev.xw.androidtoolkit;
 
 import android.graphics.Color;
+import com.google.android.material.color.MaterialColors;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -38,6 +39,8 @@ public class ModuleExecutionActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 应用预定义主题，与 MainActivity 保持一致
+        dev.xw.androidtoolkit.util.ThemeManager.getInstance(this).applyTheme(this);
         setContentView(R.layout.activity_module_execution);
 
         initViews();
@@ -97,8 +100,9 @@ public class ModuleExecutionActivity extends AppCompatActivity {
 
     private void appendError(String error) {
         if (tvOutput != null) {
+            int errorColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorError, Color.RED);
             SpannableString ss = new SpannableString(error);
-            ss.setSpan(new ForegroundColorSpan(Color.RED), 0, ss.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new ForegroundColorSpan(errorColor), 0, ss.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             tvOutput.append(ss);
             scrollToBottom();
         }
