@@ -11,7 +11,7 @@ android {
         applicationId = "dev.xw.androidtoolkit"
         minSdk = 29
         targetSdk = 36
-        versionCode = 26030401 // 版本号格式：YYYYMMDDXX
+        versionCode = 26030601 // 版本号格式：YYYYMMDDXX
         versionName = "1.31.3" // 版本名称格式：X.Y.Z
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
