@@ -67,7 +67,7 @@ public class AppShortcutsManager {
         
         return new ShortcutInfo.Builder(context, SHORTCUT_QUICK_COMMAND)
                 .setShortLabel(context.getString(R.string.shortcut_command_short))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_shell))
+                .setIcon(Icon.createWithResource(context, R.drawable.shortcut_ic_shell))
                 .setIntent(intent)
                 .build();
         }
@@ -81,7 +81,7 @@ public class AppShortcutsManager {
         
         return new ShortcutInfo.Builder(context, SHORTCUT_DEVELOPER_OPTIONS)
                 .setShortLabel(context.getString(R.string.shortcut_developer_short))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_terminal))
+                .setIcon(Icon.createWithResource(context, R.drawable.shortcut_ic_terminal))
                 .setIntent(intent)
                 .build();
     }
@@ -95,7 +95,7 @@ public class AppShortcutsManager {
         
         return new ShortcutInfo.Builder(context, SHORTCUT_APP_MANAGER)
                 .setShortLabel(context.getString(R.string.shortcut_appmanager_short))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_apps))
+                .setIcon(Icon.createWithResource(context, R.drawable.shortcut_ic_apps))
                 .setIntent(intent)
                 .build();
     }
@@ -109,7 +109,7 @@ public class AppShortcutsManager {
         
         return new ShortcutInfo.Builder(context, SHORTCUT_BACKGROUND_STYLE)
                 .setShortLabel(context.getString(R.string.shortcut_background_style_short))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_background_customize))
+                .setIcon(Icon.createWithResource(context, R.drawable.shortcut_ic_background_customize))
                 .setIntent(intent)
                 .build();
     }

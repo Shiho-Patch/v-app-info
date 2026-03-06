@@ -4,7 +4,7 @@
     <shortcut
         android:shortcutId="app_manager"
         android:enabled="true"
-        android:icon="@drawable/ic_apps"
+        android:icon="@drawable/shortcut_ic_apps"
         android:shortcutShortLabel="@string/shortcut_appmanager_short">
         
         <intent
@@ -20,7 +20,7 @@
     <shortcut
         android:shortcutId="quick_command"
         android:enabled="true"
-        android:icon="@drawable/ic_shell"
+        android:icon="@drawable/shortcut_ic_shell"
         android:shortcutShortLabel="@string/shortcut_command_short">
         
         <intent
@@ -36,7 +36,7 @@
     <shortcut
         android:shortcutId="background_style"
         android:enabled="true"
-        android:icon="@drawable/ic_background_customize"
+        android:icon="@drawable/shortcut_ic_background_customize"
         android:shortcutShortLabel="@string/shortcut_background_style_short">
         
         <intent
@@ -52,7 +52,7 @@
     <shortcut
         android:shortcutId="developer_options"
         android:enabled="true"
-        android:icon="@drawable/ic_terminal"
+        android:icon="@drawable/shortcut_ic_terminal"
         android:shortcutShortLabel="@string/shortcut_developer_short">
         
         <intent

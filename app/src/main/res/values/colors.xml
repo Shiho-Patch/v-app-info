@@ -92,9 +92,8 @@
     <color name="button_disabled_bg">@color/md_theme_light_error</color>
     <color name="button_text_color">@color/md_theme_light_onPrimary</color>
     
-    <!-- 快捷方式图标紫色主题 -->
-    <color name="shortcut_icon_purple">#6442D6</color>
-    <color name="shortcut_icon_purple_dark">#6442D6</color>
+    <!-- 快捷方式图标背景色（主题二默认主题色） -->
+    <color name="shortcut_icon_bg">#405F90</color>
     
     <!-- 淡化分割线颜色 -->
     <color name="divider_color_faded">#1A79747E</color>
