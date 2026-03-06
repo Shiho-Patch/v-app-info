@@ -20,8 +20,8 @@
 
 ```json
 {
-  "lastUpdate": "ShizukuFlow_1.31.3_26030401",
-  "description": "新增APP启动页配置项等功能",
+  "lastUpdate": "ShizukuFlow_1.31.3_26030601",
+  "description": "- 大幅度移除无用资源与逻辑\n- 重新设计APP管理页面\n- 部分功能调整、简化",
   "notice": "App新增模块相关功能，欢迎体验！"
 }
 ```
@@ -29,6 +29,12 @@
 请查看 [releases](releases) 目录
 
 ## 更新日志 (Changelog)
+
+### v1.31.3 (2026-03-06)
+
+- 大幅度移除无用资源与逻辑
+- 重新设计APP管理页面
+- 部分功能调整、简化
 
 ### v1.31.3 (2026-03-04)
 
