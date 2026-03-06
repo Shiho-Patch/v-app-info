@@ -16,17 +16,9 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += setOf("zh")
-        // 只保留中文资源
-        ndk {
-            // abiFilters += listOf("armeabi-v7a", "arm64-v8a") // 只保留主流架构
-        }
         externalNativeBuild {
             cmake {
                 cppFlags += ""
-                // Add additional flags for better 16 KB page alignment support
-                // arguments += listOf(
-                //     "-DANDROID_STL=c++_shared"
-                // )
             }
         }
     }

@@ -239,33 +239,6 @@ public class ThemeManager {
         activity.recreate();
     }
 
-    // 保持兼容性的方法（供旧代码调用）
-
-    /**
-     * @deprecated 使用 getCurrentThemeColor() 替代
-     */
-    @Deprecated
-    public int getCustomSeedColor(Context context) {
-        return getCurrentThemeColor();
-    }
-
-    /**
-     * @deprecated 使用 setSelectedTheme() 替代
-     */
-    @Deprecated
-    public void setCustomSeedColor(int color, Activity activity) {
-        int themeIndex = getThemeIndexByColor(color);
-        setSelectedTheme(themeIndex, activity);
-    }
-
-    /**
-     * @deprecated 不再需要此功能
-     */
-    @Deprecated
-    public void resetCustomSeedColor() {
-        setSelectedTheme(THEME_DEFAULT, null);
-    }
-
     /**
      * 设置是否使用动态颜色（Material You）
      */
