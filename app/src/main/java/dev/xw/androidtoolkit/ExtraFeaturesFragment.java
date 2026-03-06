@@ -16,7 +16,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.navigation.Navigation;
-import android.os.Handler;
 import rikka.shizuku.Shizuku;
 import android.widget.Toast;
 import java.io.BufferedReader;
@@ -28,7 +27,6 @@ import android.os.Build;
 import android.os.BatteryManager;
 import android.content.Context;
 import android.content.IntentFilter;
-import android.widget.Toast;
 import rikka.shizuku.ShizukuBinderWrapper;
 import rikka.shizuku.SystemServiceHelper;
 import android.os.IPowerManager;
@@ -88,6 +86,10 @@ public class ExtraFeaturesFragment extends Fragment {
 
     // 设备改名功能项（依赖Shizuku）
     private View layoutDeviceRename;
+
+    // 依赖Shizuku的通用功能项
+    private View layoutStatusbarIcons;
+    private View layoutDeviceInfo;
 
     // vivo专属功能区域
     private TextView tvVivoFeaturesTitle;
@@ -164,8 +166,8 @@ public class ExtraFeaturesFragment extends Fragment {
         layoutPartitionManager = view.findViewById(R.id.layout_partition_manager);
         layoutWifiPassword = view.findViewById(R.id.layout_wifi_password);
         layoutDeviceRename = view.findViewById(R.id.layout_device_rename);
-        View layoutDeviceInfo = view.findViewById(R.id.layout_device_info);
-        View layoutStatusbarIcons = view.findViewById(R.id.layout_statusbar_icons);
+        layoutDeviceInfo = view.findViewById(R.id.layout_device_info);
+        layoutStatusbarIcons = view.findViewById(R.id.layout_statusbar_icons);
 
         MaterialCardView cardShizukuStatus = view.findViewById(R.id.card_shizuku_status);
 
@@ -204,6 +206,10 @@ public class ExtraFeaturesFragment extends Fragment {
 
         // 设备信息点击事件
         layoutDeviceInfo.setOnClickListener(v -> {
+            if (!ShizukuShellUtils.isShizukuAvailable()) {
+                showShizukuUnavailableToast();
+                return;
+            }
             Navigation.findNavController(v).navigate(R.id.action_nav_extra_features_to_deviceInfoFragment);
         });
 
@@ -414,6 +420,8 @@ public class ExtraFeaturesFragment extends Fragment {
         setFeatureEnabled(layoutAppManager, shizukuAvailable);
         setFeatureEnabled(layoutPartitionManager, shizukuAvailable);
         setFeatureEnabled(layoutDeviceRename, shizukuAvailable);
+        setFeatureEnabled(layoutStatusbarIcons, shizukuAvailable);
+        setFeatureEnabled(layoutDeviceInfo, shizukuAvailable);
 
         // WiFi密码查看功能需要Shizuku和Android 10+
         boolean wifiPasswordAvailable = shizukuAvailable

@@ -25,7 +25,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
 import dev.xw.androidtoolkit.util.ShizukuShellUtils;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -33,11 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import rikka.shizuku.Shizuku;
-import android.net.Uri;
 import android.util.Log;
-import android.content.Intent;
-import android.provider.Settings;
-import android.app.AppOpsManager;
 
 public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPermissionResultListener {
     private List<Map.Entry<String, String>> allProps = new ArrayList<>();
@@ -162,146 +157,9 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
         }
     }
 
-    // 添加授权方法
-    private void grantPermissionsViaShizuku() {
-        if (!ShizukuShellUtils.isShizukuAvailable()) {
-        return;
-    }
-
-//        String packageName = getContext().getPackageName();
-//        String[] permissions = {
-//            "android.permission.WRITE_SECURE_SETTINGS",
-//            "android.permission.WRITE_SETTINGS",
-//            "android.permission.READ_LOGS",
-//            "android.permission.PACKAGE_USAGE_STATS",
-//            "android.permission.DUMP"
-//        };
-//
-//        for (String permission : permissions) {
-//            try {
-//                // 使用pm grant命令授予权限
-//                ShizukuShellUtils.CommandResult result = ShizukuShellUtils.executeShellCommandWithOutput(
-//                    getContext(),
-//                    "pm", "grant", packageName, permission
-//                );
-//
-//                if (!result.isSuccess()) {
-//                    Log.e("DeviceInfoFragment", "Failed to grant permission: " + permission);
-//                }
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }
-    }
-
-    // 检查并请求权限
-    private void checkAndRequestPermissions() {
-        Context context = getContext();
-        if (context == null) return;
-
-        AndroidToolkitApplication app = (AndroidToolkitApplication) context.getApplicationContext();
-        
-        // 如果已经检查过，直接返回
-        if (app.isFirstInstallChecked()) {
-            return;
-        }
-
-        // 标记已检查，后续不再显示
-        app.setFirstInstallChecked();
-        
-        // 如果 Shizuku 可用，则不需要请求普通权限
-        if (ShizukuShellUtils.isShizukuAvailable()) {
-            // 先尝试授予权限
-            grantPermissionsViaShizuku();
-            return;
-        }
-        
-        // 检查 WRITE_SETTINGS 权限
-        if (!android.provider.Settings.System.canWrite(context)) {
-            new MaterialAlertDialogBuilder(context)
-                .setTitle("需要修改系统设置权限")
-                .setMessage("为了修改系统设置，需要授予修改系统设置的权限。")
-                .setPositiveButton("去设置", (dialog, which) -> {
-                    Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_WRITE_SETTINGS);
-                    intent.setData(Uri.parse("package:" + context.getPackageName()));
-                    startActivity(intent);
-                })
-                .setNegativeButton("取消", null)
-                .setOnDismissListener(dialog -> {
-                    // 检查第二个权限
-                    checkUsageStatsPermission(context);
-                })
-                .show();
-        } else {
-            // 直接检查第二个权限
-            checkUsageStatsPermission(context);
-        }
-    }
-
-    // 检查 PACKAGE_USAGE_STATS 权限
-    private void checkUsageStatsPermission(Context context) {
-        if (!hasUsageStatsPermission(context)) {
-            new MaterialAlertDialogBuilder(context)
-                .setTitle("需要使用情况访问权限")
-                .setMessage("为了访问某些系统信息，需要授予使用情况访问权限。")
-                .setPositiveButton("去设置", (dialog, which) -> {
-                    Intent intent = new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS);
-                    startActivity(intent);
-                })
-                .setNegativeButton("取消", null)
-                .show();
-        }
-    }
-
-    // 检查系统权限并显示提示
+    // 检查系统权限（系统属性页面已要求 Shizuku 可用，直接执行回调）
     private void checkSystemPermissions(Context context, Runnable onPermissionGranted) {
-        if (!hasSystemSignatureOrPrivilegedPermissions(context) && !ShizukuShellUtils.isShizukuAvailable()) {
-            new MaterialAlertDialogBuilder(context)
-                .setTitle("需要系统权限")
-                .setMessage("以下命令可以通过 ADB 授予权限：\n\n" +
-                    "adb shell pm grant " + context.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS\n" +
-                    "adb shell pm grant " + context.getPackageName() + " android.permission.READ_LOGS\n" +
-                    "adb shell pm grant " + context.getPackageName() + " android.permission.DUMP\n\n" +
-                    "或者您可以：\n" +
-                    "1. 安装 Shizuku 并授权\n" +
-                    "2. 将应用安装为系统应用\n" +
-                    "3. 获取 ROOT 权限")
-                .setPositiveButton("复制命令", (dialog, which) -> {
-                    String commands = "adb shell pm grant " + context.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS\n" +
-                        "adb shell pm grant " + context.getPackageName() + " android.permission.READ_LOGS\n" +
-                        "adb shell pm grant " + context.getPackageName() + " android.permission.DUMP";
-                    android.content.ClipboardManager clipboard = (android.content.ClipboardManager) 
-                        context.getSystemService(Context.CLIPBOARD_SERVICE);
-                    android.content.ClipData clip = android.content.ClipData.newPlainText("ADB Commands", commands);
-                    clipboard.setPrimaryClip(clip);
-                    Toast.makeText(context, "命令已复制到剪贴板", Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton("取消", null)
-                .show();
-        } else {
-            onPermissionGranted.run();
-        }
-    }
-
-    // 检查是否有使用情况访问权限
-    private boolean hasUsageStatsPermission(Context context) {
-        AppOpsManager appOps = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
-        int mode = appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
-                android.os.Process.myUid(), context.getPackageName());
-        return mode == AppOpsManager.MODE_ALLOWED;
-    }
-
-    // 检查是否有系统签名或特权权限
-    private boolean hasSystemSignatureOrPrivilegedPermissions(Context context) {
-        return context.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
-            && context.checkSelfPermission(android.Manifest.permission.READ_LOGS) == PackageManager.PERMISSION_GRANTED
-            && context.checkSelfPermission(android.Manifest.permission.DUMP) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        return;
+        onPermissionGranted.run();
     }
 
     /**
@@ -394,7 +252,6 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
 
         try {
             if (ShizukuShellUtils.isShizukuAvailable()) {
-                // 使用Shizuku添加属性
                 if (targetFilter == R.id.filter_getprop) {
                     success = ShizukuShellUtils.executeShellCommand(context, "setprop", key, value);
                 } else {
@@ -409,24 +266,8 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                     success = ShizukuShellUtils.executeShellCommand(context, "settings", "put", settingsType, key, value);
                 }
             } else {
-                // 使用Android系统API添加属性
-                if (targetFilter == R.id.filter_getprop) {
-                    // 对于系统属性，使用SystemProperties API
-                    Class<?> sp = Class.forName("android.os.SystemProperties");
-                    Method set = sp.getMethod("set", String.class, String.class);
-                    set.invoke(null, key, value);
-                    success = true;
-                } else {
-                    // 对于settings，使用Settings API
-                    android.content.ContentResolver resolver = context.getContentResolver();
-                    if (targetFilter == R.id.filter_system) {
-                        success = Settings.System.putString(resolver, key, value);
-                    } else if (targetFilter == R.id.filter_global) {
-                        success = Settings.Global.putString(resolver, key, value);
-                    } else if (targetFilter == R.id.filter_secure) {
-                        success = Settings.Secure.putString(resolver, key, value);
-                    }
-                }
+                Toast.makeText(context, "Shizuku不可用，无法添加属性", Toast.LENGTH_SHORT).show();
+                return;
             }
 
             if (success) {
@@ -503,65 +344,6 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                 e.printStackTrace();
                 Toast.makeText(getContext(), "加载失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
-        } else {
-            // 当Shizuku不可用时，检查是否有必要的权限
-            checkAndRequestPermissions();
-        }
-
-        if (!loaded) {
-            // 当Shizuku不可用或加载失败时，尝试使用已获得的权限
-            if (currentFilter == R.id.filter_getprop) {
-                try {
-                    // 使用Runtime执行getprop命令
-                    Process process = Runtime.getRuntime().exec("getprop");
-                    java.io.BufferedReader reader = new java.io.BufferedReader(
-                        new java.io.InputStreamReader(process.getInputStream()));
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        int split = line.indexOf("]: [");
-                        if (split > 0) {
-                            String key = line.substring(1, split);
-                            String value = line.substring(split + 4, line.length() - 1);
-                            allProps.add(new HashMap.SimpleEntry<>(key, value));
-                        }
-                    }
-                    reader.close();
-                    process.destroy();
-                    loaded = true;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    Toast.makeText(getContext(), "无法获取系统属性: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                // 对于settings命令，使用Settings API
-                try {
-                    android.content.ContentResolver resolver = getContext().getContentResolver();
-                    Uri uri;
-                    if (currentFilter == R.id.filter_system) {
-                        uri = android.provider.Settings.System.CONTENT_URI;
-                    } else if (currentFilter == R.id.filter_global) {
-                        uri = android.provider.Settings.Global.CONTENT_URI;
-                    } else {
-                        uri = android.provider.Settings.Secure.CONTENT_URI;
-                    }
-                    
-                    android.database.Cursor cursor = resolver.query(uri, null, null, null, null);
-                    if (cursor != null) {
-                        while (cursor.moveToNext()) {
-                            String name = cursor.getString(cursor.getColumnIndex("name"));
-                            String value = cursor.getString(cursor.getColumnIndex("value"));
-                            if (name != null) {
-                                allProps.add(new HashMap.SimpleEntry<>(name, value != null ? value : ""));
-                            }
-                        }
-                        cursor.close();
-                        loaded = true;
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    Toast.makeText(getContext(), "无法获取系统设置: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                }
-            }
         }
 
         // 排序
@@ -637,7 +419,6 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                     
                     boolean success = false;
                     if (ShizukuShellUtils.isShizukuAvailable()) {
-                        // 使用Shizuku修改属性
                         if (currentFilter == R.id.filter_getprop) {
                             success = ShizukuShellUtils.executeShellCommand(context, "setprop", key, newValue);
                         } else {
@@ -652,30 +433,8 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                             success = ShizukuShellUtils.executeShellCommand(context, "settings", "put", settingsType, key, newValue);
                         }
                     } else {
-                        // 使用Android系统API修改属性
-                        try {
-                            if (currentFilter == R.id.filter_getprop) {
-                                // 对于系统属性，尝试使用SystemProperties API
-                                Class<?> sp = Class.forName("android.os.SystemProperties");
-                                java.lang.reflect.Method set = sp.getMethod("set", String.class, String.class);
-                                set.invoke(null, key, newValue);
-                                success = true;
-                            } else {
-                                // 对于settings，使用Settings API
-                                android.content.ContentResolver resolver = context.getContentResolver();
-                                if (currentFilter == R.id.filter_system) {
-                                    success = android.provider.Settings.System.putString(resolver, key, newValue);
-                                } else if (currentFilter == R.id.filter_global) {
-                                    success = android.provider.Settings.Global.putString(resolver, key, newValue);
-                                } else if (currentFilter == R.id.filter_secure) {
-                                    success = android.provider.Settings.Secure.putString(resolver, key, newValue);
-                                }
-                            }
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            Toast.makeText(context, "修改失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                            return;
-                        }
+                        Toast.makeText(context, "Shizuku不可用，无法修改属性", Toast.LENGTH_SHORT).show();
+                        return;
                     }
 
                     if (success) {
@@ -702,9 +461,7 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                             .setPositiveButton("删除", (confirmDialog, which) -> {
                             boolean success = false;
                             if (ShizukuShellUtils.isShizukuAvailable()) {
-                                // 使用Shizuku删除属性
                                 if (currentFilter == R.id.filter_getprop) {
-                                    // 对于系统属性，设置为空字符串
                                     success = ShizukuShellUtils.executeShellCommand(context, "setprop", key, "");
                                 } else {
                                     String settingsType;
@@ -715,35 +472,12 @@ public class DeviceInfoFragment extends Fragment implements Shizuku.OnRequestPer
                                     } else {
                                         settingsType = "secure";
                                     }
-                                    // 使用 settings delete 命令
                                     success = ShizukuShellUtils.executeShellCommand(context, "settings", "delete", settingsType, key);
                                 }
                             } else {
-                                // 使用Android系统API删除属性
-                                try {
-                                    if (currentFilter == R.id.filter_getprop) {
-                                        // 对于系统属性，设置为空字符串
-                                        Class<?> sp = Class.forName("android.os.SystemProperties");
-                                        java.lang.reflect.Method set = sp.getMethod("set", String.class, String.class);
-                                        set.invoke(null, key, "");
-                                        success = true;
-                                    } else {
-                                        // 对于settings，使用Settings API删除（设置为null）
-                                        android.content.ContentResolver resolver = context.getContentResolver();
-                                        if (currentFilter == R.id.filter_system) {
-                                            success = android.provider.Settings.System.putString(resolver, key, null);
-                                        } else if (currentFilter == R.id.filter_global) {
-                                            success = android.provider.Settings.Global.putString(resolver, key, null);
-                                        } else if (currentFilter == R.id.filter_secure) {
-                                            success = android.provider.Settings.Secure.putString(resolver, key, null);
-                                        }
-                                    }
-                                } catch (Exception e) {
-                                    e.printStackTrace();
-                                    Toast.makeText(context, "删除失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                                    editDialog.dismiss();
-                                    return;
-                                }
+                                Toast.makeText(context, "Shizuku不可用，无法删除属性", Toast.LENGTH_SHORT).show();
+                                editDialog.dismiss();
+                                return;
                             }
                             
                             if (success) {
