@@ -285,12 +285,8 @@ public class ModuleManagementFragment extends Fragment {
                     public void onComplete(int exitCode, long executionTime) {
                         if (!isAdded())
                             return;
-                        if (exitCode == 0) {
-                            // 成功则静默完成
-                        } else {
-                            Toast.makeText(getContext(),
-                                    module.getName() + " 执行失败（exitCode=" + exitCode + "）",
-                                    Toast.LENGTH_SHORT).show();
+                        if (exitCode != 0) {
+                            showModuleErrorDialog(module.getName() + " 执行失败（exitCode=" + exitCode + "）");
                         }
                     }
                 });
@@ -323,7 +319,7 @@ public class ModuleManagementFragment extends Fragment {
                 @Override
                 public void onError(String error) {
                     if (isAdded() && getContext() != null) {
-                        Toast.makeText(getContext(), "执行开关操作出错: " + error, Toast.LENGTH_SHORT).show();
+                        showModuleErrorDialog("执行开关操作出错：" + error);
                         // 失败则恢复开关状态
                         moduleAdapter.updateToggleState(getContext(), module.getId(), !enable);
                     }
@@ -334,7 +330,7 @@ public class ModuleManagementFragment extends Fragment {
                 public void onComplete(int exitCode, long executionTime) {
                     if (isAdded() && getContext() != null) {
                         if (exitCode != 0) {
-                            Toast.makeText(getContext(), "操作失败 (code: " + exitCode + ")", Toast.LENGTH_SHORT).show();
+                            showModuleErrorDialog("操作失败（exitCode=" + exitCode + "）");
                             // 失败则恢复开关状态
                             moduleAdapter.updateToggleState(getContext(), module.getId(), !enable);
                         } else {
@@ -392,6 +388,21 @@ public class ModuleManagementFragment extends Fragment {
                 }
             });
         }).start();
+    }
+
+    /**
+     * 显示模块执行错误弹窗
+     */
+    private void showModuleErrorDialog(String message) {
+        if (!isAdded() || getContext() == null) return;
+        android.view.View dialogView = android.view.LayoutInflater.from(requireContext())
+                .inflate(R.layout.dialog_module_error, null);
+        android.widget.TextView tvMessage = dialogView.findViewById(R.id.tv_module_error_message);
+        tvMessage.setText(message);
+        new MaterialAlertDialogBuilder(requireContext())
+                .setView(dialogView)
+                .setPositiveButton("确定", null)
+                .show();
     }
 
     private void showDeleteConfirmDialog(ModuleInfo module) {
